@@ -2,6 +2,39 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Architecture Overview
+
+This application is a frontend-only event management portal built as a React single-page application. The current implementation focuses on UI flows for vendor browsing, cart-like ordering, guest-list handling, and order status views, with state managed client-side in memory rather than through a backend API.
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[React 19 SPA]
+    B --> C[App Shell / Auth Views]
+    B --> D[Feature Components]
+    C --> E[Local Component State]
+    D --> E
+    E --> F[Static Mock Data Models]
+    B --> G[Styling Layer]
+    G --> H[Global CSS + Inline Style Tokens]
+    B --> I[Recharts Visualization]
+    B --> J[Testing Layer]
+    J --> K[Jest + Testing Library]
+    B --> L[Build Toolchain]
+    L --> M[react-scripts / Webpack / Babel]
+```
+
+### Technical stack in brief
+- Frontend runtime: React 19 with React DOM for component rendering and virtual DOM updates.
+- UI composition: functional components and hooks such as useState to manage auth, filters, modal-like overlays, and form interactions.
+- State model: in-memory data structures for vendors, products, items, and UI state; there is no live database or API layer yet.
+- Styling: a dark theme implemented through a shared design-token object, global CSS rules, and component-level inline styles for rapid UI composition.
+- Visualization: Recharts is used for chart-style data displays where needed.
+- Quality and tooling: Jest, Testing Library, and Web Vitals support unit/component testing and performance measurement.
+- Build pipeline: react-scripts bundles the app with Webpack and Babel for development, testing, and production builds.
+
+### Architectural takeaway
+The project is optimized for rapid prototyping and demo-ready user experience rather than enterprise-scale backend integration. Its architecture is intentionally simple: a thin presentation layer, client-side state, static domain data, and a modern build toolchain.
+
 ## Available Scripts
 
 In the project directory, you can run:
