@@ -1,4 +1,16 @@
 import { useState } from "react";
+import {
+  ResponsiveContainer,
+  BarChart,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Bar,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+} from "recharts";
 
 // ─── Theme ──────────────────────────────────────────────────────────────────
 const T = {
@@ -693,7 +705,7 @@ function VendorUpdateStatus({ target, items, setItems, setAlert, setPage }) {
         <div style={{ background: T.blue, borderRadius: 12, padding: 20, marginBottom: 20 }}>
           {statuses.map(s => (
             <label key={s} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 8px", cursor: "pointer", color: T.white, fontWeight: status === s ? 700 : 400 }}>
-              <input type="radio" name="status" checked={status === s} onChange={() => setStatus(s)} style={{ width: "auto", accentColor: "#fff", width: 16, height: 16 }} />
+              <input type="radio" name="status" checked={status === s} onChange={() => setStatus(s)} style={{ width: 16, height: 16, accentColor: "#fff" }} />
               <span style={{ background: status === s ? "#ffffff33" : "#ffffff11", borderRadius: 6, padding: "6px 14px", flex: 1 }}>{s}</span>
             </label>
           ))}
@@ -1070,7 +1082,6 @@ export default function App() {
   const [page, setPage] = useState("user-portal");
   const [cart, setCart] = useState([]);
   const [selectedVendor, setSelectedVendor] = useState(null);
-  const [orderData, setOrderData] = useState(null);
 
   const onLogin = (u) => { setUser(u); setScreen("app"); setPage(u.role === "vendor" ? "vendor" : u.role === "admin" ? "admin" : "user-portal"); };
   const onLogout = () => { setUser(null); setScreen("login"); setCart([]); };
@@ -1088,7 +1099,7 @@ export default function App() {
       {page === "user-portal" && <UserPortal user={user} cart={cart} onLogout={onLogout} setPage={setPage} setSelectedVendor={setSelectedVendor} />}
       {page === "vendor-products" && selectedVendor && <VendorProducts vendor={selectedVendor} cart={cart} setCart={setCart} setPage={setPage} onLogout={onLogout} />}
       {page === "cart" && <Cart cart={cart} setCart={setCart} setPage={setPage} onLogout={onLogout} />}
-      {page === "checkout" && <Checkout cart={cart} setCart={setCart} setPage={setPage} setOrderData={setOrderData} onLogout={onLogout} />}
+      {page === "checkout" && <Checkout cart={cart} setCart={setCart} setPage={setPage} onLogout={onLogout} />}
       {page === "order-status" && <OrderStatusUser onLogout={onLogout} setPage={setPage} />}
       {page === "guest-list" && <GuestList onLogout={onLogout} setPage={setPage} />}
     </div>
